@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klar CRM Travel Proposal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #3b82f6;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .proposal-title {
+            text-align: right;
+        }
+
+        .proposal-title h1 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--primary);
+        }
+
+        .proposal-title p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Client Info Box */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: var(--bg-main);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Itinerary Timeline */
+        .timeline {
+            border-left: 2px dashed var(--border);
+            margin-left: 10px;
+            padding-left: 25px;
+        }
+
+        .day-block {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .day-block::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            background: var(--bg-card);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+        }
+
+        .day-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 8px;
+        }
+
+        .day-desc {
+            margin: 0;
+            color: var(--text-main);
+            font-size: 15px;
+        }
+
+        /* Cards (Flights & Hotels) */
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .card-main h3 {
+            margin: 0 0 5px;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .card-main p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .card-badge {
+            background: #eff6ff;
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Pricing Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-main);
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        td {
+            font-size: 15px;
+        }
+
+        .tier-name {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .tier-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="logo"><img src="Klar logo png.png" alt="Klar World" style="max-height: 45px; object-fit: contain;"></div>
+            <div class="proposal-title">
+                <h1>Exclusive Travel Proposal</h1>
+                <p>Generated dynamically by Klar AI</p>
+            </div>
+        </div>
+
+        <!-- Client Info -->
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">Prepared For</span>
+                <span class="info-value">{{ client_name }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Destination</span>
+                <span class="info-value">{{ destination }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Travel Dates</span>
+                <span class="info-value">{{ travel_dates }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Travelers</span>
+                <span class="info-value">{{ pax_count }}</span>
+            </div>
+        </div>
+
+        <!-- Detailed Itinerary -->
+        <div class="section-title">Day-to-Day Itinerary</div>
+        <div class="timeline">
+            <!-- These blocks will be auto-generated by the AI loop -->
+            <div class="day-block">
+                <h3 class="day-title">Day 1: Arrival & Check-in</h3>
+                <p class="day-desc">Arrive at the destination airport where a private transfer will be waiting. Check into your premium accommodation and spend the evening at leisure exploring the local promenade and dining options.</p>
+            </div>
+            <div class="day-block">
+                <h3 class="day-title">Day 2: City Exploration & Highlights</h3>
+                <p class="day-desc">After breakfast, embark on a fully guided city tour covering the major historical landmarks. Enjoy a complimentary lunch at a curated local restaurant before returning to the hotel.</p>
+            </div>
+            <div class="day-block">
+                <h3 class="day-title">Day 3: Departure</h3>
+                <p class="day-desc">Enjoy a relaxed morning and breakfast before checking out. A private transfer will take you back to the airport for your return flight.</p>
+            </div>
+        </div>
+
+        <!-- Option 1: Budget -->
+        <div class="section-title">Option 1: Budget Package (Great Savings)</div>
+        <div class="card">
+            <div class="card-main">
+                <h3>Flight: {{ flight_airline_1 }} ({{ flight_number_1 }})</h3>
+                <p>{{ flight_departure_1 }} ➔ {{ flight_arrival_1 }}</p>
+            </div>
+            <div class="card-badge">Cheapest Available</div>
+        </div>
+        <div class="card">
+            <div class="card-main">
+                <h3>{{ hotel_name_1 }} (3-Star)</h3>
+                <p>{{ hotel_address_1 }}</p>
+            </div>
+            <div class="card-badge">Total: ₹ {{ price_budget }}</div>
+        </div>
+
+        <!-- Option 2: Best Value -->
+        <div class="section-title">Option 2: Best Value (Recommended)</div>
+        <div class="card">
+            <div class="card-main">
+                <h3>Flight: {{ flight_airline_2 }} ({{ flight_number_2 }})</h3>
+                <p>{{ flight_departure_2 }} ➔ {{ flight_arrival_2 }}</p>
+            </div>
+            <div class="card-badge">Fastest / Best Timing</div>
+        </div>
+        <div class="card">
+            <div class="card-main">
+                <h3>{{ hotel_name_2 }} (4-Star)</h3>
+                <p>{{ hotel_address_2 }}</p>
+            </div>
+            <div class="card-badge">Total: ₹ {{ price_value }}</div>
+        </div>
+
+        <!-- Option 3: Premium -->
+        <div class="section-title">Option 3: Premium (Luxury Experience)</div>
+        <div class="card">
+            <div class="card-main">
+                <h3>Flight: {{ flight_airline_3 }} ({{ flight_number_3 }})</h3>
+                <p>{{ flight_departure_3 }} ➔ {{ flight_arrival_3 }}</p>
+            </div>
+            <div class="card-badge">Premium Class</div>
+        </div>
+        <div class="card">
+            <div class="card-main">
+                <h3>{{ hotel_name_3 }} (5-Star Luxury)</h3>
+                <p>{{ hotel_address_3 }}</p>
+            </div>
+            <div class="card-badge">Total: ₹ {{ price_premium }}</div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Validity Notice:</strong> Airline and hotel prices are dynamic and subject to change. This quote is valid for 2 hours.</p>
+            <p>If you wish to modify this itinerary, please chat with your assistant on your interactive web link!</p>
+        </div>
+
+    </div>
+</body>
+</html>
